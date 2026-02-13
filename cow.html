@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Toluchukwu &#128154;</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(to right, #a8e6cf, #56c596);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: #064635;
+        }
+
+        /* Your picture */
+        .my-picture {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            margin: 20px;
+        }
+
+        /* Card container */
+        .card {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 40px;
+            border-radius: 25px;
+            width: 700px;
+            margin: 40px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .name {
+            font-family: 'Pacifico', cursive;
+            font-size: 48px;
+            color: #0b5345;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn { background-color: #2ecc71; color:white; }
+        #noBtn { background-color: #1e8449; color:white; }
+
+        /* Cat */
+        .cat { position:absolute; bottom:10px; font-size:55px; animation: moveCat 12s linear infinite; }
+        @keyframes moveCat {0%{left:-100px;}100%{left:100%;}}
+
+        /* Floating hearts */
+        .heart { position:absolute; color:#ff4d6d; animation: float 8s linear infinite; font-size:20px; }
+        @keyframes float {0%{transform:translateY(100vh);opacity:1;}100%{transform:translateY(-10vh);opacity:0;}}
+    </style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+    for(let i=0;i<25;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="&#128154;";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(5+Math.random()*5)+"s";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<!-- Intro card -->
+<div id="introCard" class="card" style="justify-content:center; flex-direction:column;">
+    <h2>Click this card to reveal something special &#128154;</h2>
+    <button onclick="revealNames()">Click Me!</button>
+</div>
+
+<!-- Valentine card (hidden initially) -->
+<div id="valentineCard" class="card" style="display:none;">
+        <div class="name">Toluchukwu &#128154;</div>
+        <h2>Will You Be My Valentine? &#128154;&#128049</h2>
+        <div id="message" style="min-height:24px;"></div>
+        <button id="yesBtn" onclick="sayYes()">Yes &#128154;</button>
+        <button id="noBtn" onclick="growYes()">No &#128584;</button>
+    </div>
+</div>
+
+<div class="cat">&#128049</div>
+
+<script>
+    let yesSize = 16;
+    let clickCount = 0;
+
+    const cuteMessages = [
+        "Are you sureeee Toluchukwu?",
+        "My heart skipped a beat",
+        "Even the hearts are confused",
+        "The Yes button is glowing",
+        "Imagine saying yes and smiling forever",
+        "Every click makes my heart grow",
+        "The universe is rooting for us"
+    ];
+
+    function revealNames(){
+        document.getElementById("introCard").style.display = "none";
+        document.getElementById("valentineCard").style.display = "flex";
+    }
+
+    function growYes() {
+        yesSize += 8;
+        clickCount++;
+        let yesBtn = document.getElementById("yesBtn");
+        yesBtn.style.fontSize = yesSize+"px";
+        yesBtn.style.padding = (yesSize/2)+"px "+yesSize+"px";
+        document.getElementById("message").innerText = cuteMessages[(clickCount-1)%cuteMessages.length];
+    }
+
+    function sayYes() {
+        document.body.innerHTML = `
+            <div style="padding:120px 20px; text-align:center; color:#064635; font-family:Segoe UI;">
+                <h1 style="font-family:Pacifico;">Toluchukwu &#128154;</h1>
+                <h2>You Said Yes &#128154;</h2>
+                <p style="font-size:18px; max-width:600px; margin:auto; line-height:1.6;">
+                    I just want you to know how truly amazing you are. 
+                    You are thoughtful, strong, caring, and incredibly special to me. 
+                    The way you make me smile, the way you encourage me, 
+                    and the way you simply exist makes my world brighter every day. &#128154;
+                    <br><br>
+                    Thank you for being patient, loving, and genuinely wonderful. 
+                    I appreciate you more than words can fully explain.
+                    <br><br>
+                    I'm really lucky to have you. Always remember that. &#128150;&#128049;
+                </p>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
